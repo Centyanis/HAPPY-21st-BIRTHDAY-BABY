@@ -4,8 +4,8 @@ const letterContent = {
   title: "Happy 21st birthday, baby!",  // title of the letter
   recipient: "To my love, Crista",          // use capitals ("CRISTA") if you like
   message: `I'm so thankful to have you in my life.\n\nI hope you know how much you mean to me and how happy I am to be part of your life. I'm so proud of you and the person you're becoming. I know life won't always be easy, but I hope you never lose faith in yourself. Keep chasing your dreams and doing the things that make you happy. I'll always be here to support you, comfort you, and remind you that you're never alone. Thank you for all the happiness you've brought into my life, even through the simplest things. I'm sorry for the times I fall short, but please know that I always try my best to love you. I may not be perfect, but my feelings for you will always be real. I hope we get to celebrate many more birthdays together and make more beautiful memories. I want to see you achieve your dreams and be there to celebrate every little success with you. Enjoy your special day, baby. You deserve all the love and happiness in this world. I'm so lucky to have you, and I'll always be proud of you.`,
-  closing: "Again, I love you so much Baby Happy Birthday!!.",
-  sender: "-Dencent"
+  closing: "Again, I love you so much Baby.",
+  sender: "Happy 21st Birthday!"
 };
 const bouquetName = "CRISTA";   // name in the big heading
 const extras = {
