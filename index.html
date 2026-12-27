@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>HAPPY 21st BIRTHDAY BABY!</title>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda&family=DM+Sans:wght@400;600&family=Dancing+Script:wght@500&family=Source+Serif+4:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<main id="app">
+  <!-- Music player (shown from screen 2 onward) -->
+  <div id="player" hidden>
+    <div id="vinyl"></div>
+    <div class="song"><small>OUR SONG</small><span id="songTitle"></span></div>
+    <button id="playBtn" aria-label="Play music">▶</button>
+    <audio id="audio" src="assets/music/our-song.mp3" loop preload="auto"></audio>
+  </div>
+
+  <!-- Screens 4-6 scroll underneath the first three -->
+  <div id="scroller" inert>
+    <section id="s4">
+      <p class="from">FROM <span data-name="sender"></span></p>
+      <h1>A Bouquet for <span data-name="recipient"></span></h1>
+      <img class="bouquet" src="assets/images/bouquet.png" alt="Bouquet of pink flowers">
+      <button class="hint" data-next="s5">SCROLL TO EXPLORE<b>↓</b></button>
+    </section>
+
+    <section id="s5">
+      <!-- --x / --y = centre of each frame (% of board), --r = tilt. Change src to change photos. -->
+      <div class="board">
+        <figure style="--x:26.7;--y:24.7;--r:-15deg"><div><img src="assets/photos/photo1.jpg" alt="Photo 1"></div></figure>
+        <figure style="--x:70.9;--y:23.1;--r:-6deg"><div><img src="assets/photos/photo2.jpg" alt="Photo 2"></div></figure>
+        <figure style="--x:30.3;--y:48.4;--r:17deg"><div><img src="assets/photos/photo3.jpg" alt="Photo 3"></div></figure>
+        <figure style="--x:73.7;--y:52.4;--r:-18deg"><div><img src="assets/photos/photo4.jpg" alt="Photo 4"></div></figure>
+        <figure style="--x:29.3;--y:78.6;--r:-18deg"><div><img src="assets/photos/photo5.jpg" alt="Photo 5"></div></figure>
+        <figure style="--x:73.7;--y:78.6;--r:29deg"><div><img src="assets/photos/photo6.jpg" alt="Photo 6"></div></figure>
+      </div>
+      <button class="hint" data-next="s6">TO SEE THE LETTER<b>↓</b></button>
+    </section>
+
+    <section id="s6">
+      <div class="paper">
+        <button id="openLetter" aria-label="Open the letter">
+          <svg viewBox="0 0 100 100" fill="none" stroke="#ad855b" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"><path d="M10 8h80q5 0 5 5v55q0 5-5 5H45L20 93V73H10q-5 0-5-5V13q0-5 5-5zM50 24v34M33 41h34"/></svg>
+        </button>
+        <article id="letter" hidden></article>
+      </div>
+    </section>
+  </div>
+
+  <div id="s3" class="screen" hidden>
+    <div id="rain"></div>
+    <button id="reveal">Tap to reveal</button>
+  </div>
+
+  <div id="s2" class="screen" hidden>
+    <button id="envelope" aria-label="Open envelope"><img src="assets/images/envelope.png" alt="Sealed envelope"><img class="opened" src="assets/images/envelope-open.png" alt=""></button>
+    <p>Tap To Open</p>
+  </div>
+
+  <div id="s1" class="screen">
+    <img src="assets/images/loading-bouquet.png" alt="Flower bouquet">
+    <p>LOADING</p>
+    <div class="bar"><i></i></div>
+  </div>
+</main>
+<script src="js/script.js"></script>
+<script src="js/enhance.js"></script>
+</body>
+</html>
