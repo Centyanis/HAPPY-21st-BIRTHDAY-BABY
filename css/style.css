@@ -85,7 +85,9 @@ figure{cursor:zoom-in}
 #ask{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:28px;padding:30px;text-align:center}
 #ask h3{font:600 clamp(28px,9cqw,42px)/1.25 'Source Serif 4',serif;color:var(--green)}
 #ask .pill{padding:13px 38px;border-radius:50px;background:#7b2338;color:#fff;font-weight:600;transition:transform .3s}
-#ask #no{background:#fffaf4;color:#4d2e33;border:1px solid #c9a9a9}
+#heart{font-size:clamp(110px,38cqw,170px);line-height:1;color:#c2405f;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;animation:beat 1.2s ease-in-out infinite}
+#heart.holding{animation:beat .35s ease-in-out infinite;scale:1.5;transition:scale 2.5s linear}
+@keyframes beat{50%{transform:scale(1.1)}}
 #dots{position:absolute;right:8px;top:50%;translate:0 -50%;z-index:4;display:grid;gap:8px}
 #dots i{width:7px;height:7px;border-radius:9px;background:#7b233840;transition:.3s}
 #dots i.on{height:20px;background:#7b2338}
@@ -104,16 +106,61 @@ figure{cursor:zoom-in}
 #replay{display:block;margin:auto;text-decoration:underline;color:var(--green)}
 @media (prefers-reduced-motion:reduce){#rain,#ambient{display:none}.hint b,#envelope img,#vinyl{animation:none}}
 
-/* Screen 3 bloom */
-#s3{background:var(--cream)}
-#s3::before{content:"";position:absolute;inset:0;background:url(../assets/images/flowers.jpg) center/cover;animation:fade 1.2s 4.4s both}
+/* Screen 3 bloom: turning flower circles */
+#s3{background:radial-gradient(circle,#fff6ec,#ecc0c9 80%)}
 #blooms{position:absolute;inset:0;isolation:isolate}
-#blooms img{position:absolute;translate:-50% -50%;filter:drop-shadow(0 3px 5px #0003);transition:translate .9s ease-in;animation:bloom .9s cubic-bezier(.2,1.4,.4,1) both}
-#s3.gone #blooms img{translate:calc(-50% + var(--dx)) calc(-50% + var(--dy))}
-#reveal{z-index:2;animation:appear .8s 5.2s both}
-@keyframes bloom{from{opacity:0;scale:0;rotate:-90deg}to{opacity:1;scale:1;rotate:var(--r)}}
+.ring{position:absolute;inset:0;animation:spin linear infinite;transition:scale .9s ease-in}
+#blooms img{position:absolute;translate:-50% -50%;filter:drop-shadow(0 3px 5px #0003);animation:bloom .9s cubic-bezier(.2,1.5,.4,1) both}
+#s3.gone .ring{scale:2.2}
+#reveal{z-index:2;animation:appear .8s 5.8s both}
+@keyframes bloom{from{opacity:0;scale:0;rotate:calc(var(--r) - 180deg)}to{opacity:1;scale:1;rotate:var(--r)}}
 @keyframes appear{from{opacity:0;visibility:hidden}}
 /* Last page garden */
 #garden{position:absolute;bottom:0;left:0;right:0;height:22cqh;display:flex;align-items:flex-end;justify-content:center;pointer-events:none}
 #garden img{width:14%;max-height:100%;object-fit:contain;transform-origin:bottom;animation:sway 4s ease-in-out infinite}
 @media (prefers-reduced-motion:reduce){#s3::before,#blooms img,#reveal,#garden img{animation-duration:.01s;animation-delay:0s!important;animation-iteration-count:1}}
+
+/* ===== Gifts, Open when, Cake, Finale ===== */
+.sub{position:absolute;top:calc(max(11cqh,88px) + clamp(38px,12cqw,56px));width:100%;padding:0 20px;text-align:center;font-size:13px;color:var(--sage)}
+.pill{padding:12px 28px;border-radius:50px;background:#7b2338;color:#fff;font-weight:600}
+
+#jar{position:absolute;top:27cqh;left:50%;translate:-50%;width:min(52cqw,29cqh)}
+#jar svg{display:block;width:100%}
+#jar:active{rotate:-5deg}
+.wish{position:absolute;top:62cqh;left:10cqw;right:10cqw;min-height:18cqh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:14px;border-radius:14px;background:#fffaf4;box-shadow:0 3px 10px #0002;text-align:center;font:clamp(14px,4.4cqw,19px)/1.45 'Source Serif 4',serif;color:#4a3425}
+.wish.new{animation:pop .4s}
+.wish small{font:11px 'DM Sans',sans-serif;color:var(--sage)}
+
+.mail{position:absolute;top:28cqh;bottom:14cqh;left:8cqw;right:8cqw;display:grid;grid-template-columns:1fr 1fr;grid-auto-rows:1fr;gap:12px}
+.env{position:relative;display:flex;align-items:flex-end;justify-content:center;padding:8px;border-radius:10px;overflow:hidden;background:#fffaf4;box-shadow:0 3px 10px #0002}
+.env::before{content:"";position:absolute;inset:0 0 45%;background:var(--pink);clip-path:polygon(0 0,100% 0,50% 100%)}
+.env::after{content:"\2665";position:absolute;top:36%;left:50%;translate:-50% -50%;font-size:22px;color:#7b2338}
+.env span{position:relative;font:500 clamp(15px,4.6cqw,20px)/1.15 'Dancing Script',cursive;color:#4d2e33}
+.env.read{opacity:.65}
+
+.popup{position:absolute;inset:0;z-index:30;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:24px;background:#2b211fd9;animation:fade .3s}
+.note{width:100%;max-height:70cqh;overflow-y:auto;padding:28px 24px;border-radius:14px;background:#fbf5ec;text-align:center;font:clamp(15px,4.4cqw,19px)/1.65 'Source Serif 4',serif;color:#4a3425;animation:pop .4s}
+.note h4{margin-bottom:14px;font:500 1.5em 'Dancing Script',cursive;color:#7b2338}
+.note .sign{margin-top:14px;text-align:right}
+
+#cake{background:radial-gradient(circle at 50% 55%,#5a3342,#1d1018 70%);transition:background 1s}
+#cake .title{color:#ffe3ea}
+#cake .sub,#cake .tip,#cake .hint{color:#d8bcc4}
+.cake{position:absolute;top:27cqh;left:6cqw;width:88cqw;height:42cqh;cursor:pointer}
+.flame{transform-box:fill-box;transform-origin:50% 100%;animation:flicker .5s ease-in-out infinite alternate;transition:opacity .3s}
+.flame.out{opacity:0;animation:none}
+.status{position:absolute;top:70cqh;width:100%;padding:0 24px;text-align:center;font:500 clamp(19px,5.8cqw,27px)/1.3 'Dancing Script',cursive;color:#ffe3ea}
+#blow{position:absolute;top:76cqh;left:50%;translate:-50%;white-space:nowrap;background:#fffaf4;color:#4d2e33}
+.tip{position:absolute;top:calc(76cqh + 50px);width:100%;text-align:center;font-size:12px}
+#cake.wished{background:radial-gradient(circle at 50% 55%,#9a4c66,#4a1d30 70%)}
+.confetti{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.confetti i{position:absolute;top:-20px;width:8px;height:14px;animation:fall linear both}
+
+#finale{position:absolute;inset:0;z-index:35;background:#140a1c;animation:fade .8s}
+#finale canvas{position:absolute;inset:0;width:100%;height:100%}
+#finale p{position:absolute;bottom:14cqh;width:100%;padding:0 24px;text-align:center;font:500 clamp(22px,6.6cqw,32px)/1.3 'Dancing Script',cursive;color:#ffe3ea;text-shadow:0 2px 8px #000;animation:fade 1s 2.5s both}
+#finale .pill{position:absolute;bottom:4cqh;left:50%;translate:-50%;background:#fffaf4;color:#4d2e33}
+
+@keyframes flicker{to{transform:scale(.88,1.12) rotate(3deg)}}
+@media (prefers-reduced-motion:reduce){.flame{animation:none}.confetti{display:none}}
+@media (prefers-reduced-motion:reduce){#heart,.wish.new{animation:none}}
