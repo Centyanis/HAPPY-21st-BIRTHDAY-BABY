@@ -2,9 +2,9 @@
 const songTitle = "Dear - Ben&Ben";
 const letterContent = {
   title: "Happy 21st birthday, baby!",  // title of the letter
-  recipient: "To my love, Crista",          // use capitals ("CRISTA") if you like
+  recipient: "my love, Crista",          // use capitals ("CRISTA") if you like
   message: `I'm so thankful to have you in my life.\n\nI hope baby alam mo yun kung gaano ka sobrang mahalaga sakin, super proud akong nakilala ka at nakasama kita hanggang ngayun. Ngayung birthday mo gusto kong malaman mo na sobang mahal na mahal padin kita tulad nung ilang araw na magkakilala na tayo at hanggang ngayun hindi nag babago yung pagmamahal ko sayo. Gusto koding malaman mo na proud ako sayo parati and the person you’re becoming this "palakas jisontitum para sa next season" haha i know na hindi naging madali satin ng kauntian yung last year na pinag daanan natin but this year we keep develop our relationship this year and tayong dalawa lang, and i'll always be here para suportahan ka palagi sa mga matang desisyon molang ha HAHA and i'll be always here para I comfort ka and ipaalala sayo na hindi ka nag iisa baby ha. And thankyou for all the happiness you’ve brought into my nagpupuot hapding poso HAHA Kahit maliliit na bagay paman yun. Sorry din sa mga time na nahihirapan ka sakin, patuloy kopadin ginagawa best ko para mas maging okay tayo love you mwuahhh. Kung hindi paman ako perfect na bf para sayao sana piliin mopadin ako huhu love na love kita e nahihirapan nga ako pag dikona alam kung pano ka susuyoin hihi. And i hope we get to celebrate many more birthdays together and gumawa ng masasaya at masasarap na memories HIHI, and I want to see you achieve your dreams and be there to celebrate every little success with you baby. Enjoy your special day. You deserve all the love and happiness in this world. I'm so lucky to have you, and I'll always be proud of you mwuahhh!!`,
-   closing: "Again, I love you so much Baby Happy Birthday!!",
+  closing: "Again, I love you so much Baby Happy Birthday!!",
   sender: "-Dencent"
 };
 const bouquetName = "CRISTA";   // name in the big heading
@@ -19,8 +19,43 @@ const extras = {
     "You believe in me, even when I don't.",
     "Because you're you, and that's enough."
   ],
-  question: "Will you keep choosing me?",
-  answer: "Then I'm the luckiest. I love you, Crista."
+  age: 21,                     // number of candles on the cake
+  wish: "Happy 21st, my love. I hope every wish comes true.",   // shown after she blows the candles
+
+  wishes: [                    // 21 wishes for her 21st. Change them to your own words!
+       "I wish you could see yourself the way I see you, even for one day.",
+    "I wish you never forget how loved you are, especially on your quiet days.",
+    "I wish that when life gets heavy, you let me help you carry it.",
+    "I wish you a heart that feels safe, at home, and never alone.",
+    "I wish every tear you've hidden gets replaced with a reason to smile.",
+    "I wish you the courage to chase your dreams, with me cheering the loudest.",
+    "I wish you gentle mornings that remind you life is still beautiful.",
+    "I wish you nights of peaceful sleep, with nothing to worry about.",
+    "I wish you always know that you don't have to be perfect to be loved.",
+    "I wish you kindness, the same kind you give to others.",
+    "I wish you patience with yourself, because you're doing better than you think.",
+    "I wish you good health, so we get many more years of laughing together.",
+    "I wish your family stays safe, happy, and close to your heart.",
+    "I wish you friends who stay, and who are truly happy for you.",
+    "I wish the little girl you once were would be so proud of you now.",
+    "I wish all your hard work comes back to you as something wonderful.",
+    "I wish that on bad days, you can hear me saying, \"I'm still here.\"",
+    "I wish I could give you the world, but I'll start by giving you my time.",
+    "I wish to hold your hand through every new chapter.",
+    "I wish to be there on your next birthday, and the ones after that.",
+    "And my biggest wish? That you're always happy, because you're my happiness too."
+  ],
+
+  ending: "Happy 21st birthday, baby. I love you so much, Crista.",
+
+  openWhen: [                  // ["label on the envelope", "your message"]. Rewrite these in your own words!
+    ["you miss me", "I'm probably missing you too. Look at our photos, play our song, then message me. I want to hear from you."],
+    ["you're sad", "You don't have to be okay right now. Cry if you need to. I'm here, and I'm not going anywhere."],
+    ["you can't sleep", "Close your eyes and think of our happiest day. Breathe slowly. I'll meet you in your dreams, baby."],
+    ["you doubt yourself", "Remember how far you've come. I see how hard you try, and I'm so proud of you. You can do this."],
+    ["you're mad at me", "I'm sorry. Even when we don't agree, I still choose you. Talk to me when you're ready."],
+    ["you need a smile", "Somewhere right now, someone is thinking about how cute you are. Spoiler: it's me."]
+  ]
 };
 
 const $ = id => document.getElementById(id);
@@ -74,23 +109,23 @@ $("envelope").onclick = function () {
   setTimeout(() => leave($("s2")), 1600);
 };
 
-/* Screen 3: a cluster blooms in the middle, then spreads to fill the screen */
+/* Screen 3: flowers bloom one by one around circles that keep turning */
 const blooms = Array.from({ length: 28 }, (_, i) => Object.assign(new Image(), { src: `assets/flowers/b${i + 1}.png`, alt: "" }));
 function makeBlooms() {
-  const spots = [];
-  for (let row = 0; row < 10; row++)
-    for (let col = 0; col < 5; col++) {
-      const x = col * 25 + (row % 2 ? 6 : -4), y = row * 11.2;
-      spots.push({ x, y, d: Math.hypot(x - 50, (y - 50) * 1.5) });
-    }
   const wall = document.createElement("div");
   wall.id = "blooms";
-  spots.sort((a, b) => a.d - b.d).forEach((p, i) => {
-    const img = blooms[i % blooms.length].cloneNode();
-    const delay = 1.6 + (i < 9 ? i * .12 : 1.4 + (p.d - 25) * .025);
-    img.style.cssText = `left:${p.x}%;top:${p.y}%;width:${32 + Math.random() * 12}cqw;z-index:${50 - i};` +
-      `animation-delay:${delay}s;--r:${Math.random() * 60 - 30}deg;--dx:${(p.x - 50) * 2}cqw;--dy:${(p.y - 50) * 1.6}cqh`;
-    wall.append(img);
+  [1, 8, 14, 20, 26, 32].forEach((count, r) => {   // flowers in each circle, centre first
+    const ring = document.createElement("div");
+    ring.className = "ring";
+    ring.style.cssText = `z-index:${6 - r};animation-duration:${22 + r * 7}s;animation-direction:${r % 2 ? "reverse" : "normal"}`;
+    for (let k = 0; k < count; k++) {
+      const a = k / count * 2 * Math.PI - Math.PI / 2, d = r * 20;
+      const img = blooms[(r * 5 + k % 2) % blooms.length].cloneNode();
+      img.style.cssText = `left:calc(50% + ${Math.cos(a) * d}cqw);top:calc(50% + ${Math.sin(a) * d}cqw);width:${r ? 27 : 42}cqw;` +
+        `animation-delay:${1.6 + r * .6 + k / count * .8}s;--r:${k / count * 360}deg`;
+      ring.append(img);
+    }
+    wall.append(ring);
   });
   $("s3").prepend(wall);
 }
