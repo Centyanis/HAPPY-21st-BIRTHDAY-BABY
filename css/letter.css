@@ -1,0 +1,46 @@
+@import url('https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&display=swap');
+
+/* Sealed envelope */
+.paper{top:50%;width:min(80cqw,50cqh);aspect-ratio:3/2;background:none}
+.wow section.in .paper{animation:enter 1s cubic-bezier(.2,1.4,.4,1) backwards}
+#openLetter{top:0;left:0;translate:none;width:100%;height:100%;filter:drop-shadow(0 18px 18px #0004)}
+.wow #openLetter{animation:hover 3s ease-in-out infinite}
+#openLetter span{position:absolute;display:block}
+.back{inset:0;border-radius:10px;background:#a84f63}
+.peek{inset:8% 7%;z-index:1;border-radius:4px;background:repeating-linear-gradient(#fffaf1 0 13px,#e5c3c9 13px 14px);transition:translate 1s .7s cubic-bezier(.3,1.3,.5,1)}
+.front{inset:0;z-index:2;border-radius:10px;background:linear-gradient(#efb5c1,#e091a3);clip-path:polygon(0 0,50% 56%,100% 0,100% 100%,0 100%)}
+.flap{inset:0 0 42%;z-index:3;background:linear-gradient(#d07689,#e8a2b1);clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top;transform:perspective(700px) rotateX(0);transition:transform .7s .2s,z-index 0s .55s}
+#openLetter .seal{top:56%;left:50%;translate:-50% -50%;z-index:4;display:grid;place-items:center;width:66px;height:66px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#c4405f,#6d142c);color:#ffe3b0;font:500 34px 'Dancing Script',cursive;animation:ring 1.6s infinite;transition:scale .4s,opacity .4s}
+.open .flap{transform:perspective(700px) rotateX(180deg);z-index:0}
+.open .peek{translate:0 -62%}
+.open #openLetter .seal{scale:2.5;opacity:0}
+.env-h,.env-p{position:absolute;width:100%;text-align:center;transition:opacity .4s}
+.env-h{bottom:calc(100% + 44px);font:500 clamp(28px,9cqw,40px) 'Dancing Script',cursive;color:#7b2338}
+.env-p{top:calc(100% + 28px);font:700 22px 'Caveat',cursive;color:#7d9276}
+.open :is(.env-h,.env-p){opacity:0}
+
+/* Reading view */
+#love{position:absolute;inset:0;z-index:19;overflow:hidden auto;overscroll-behavior:contain;scrollbar-width:none;padding:calc(100px + env(safe-area-inset-top)) 18px 90px;background:radial-gradient(circle at 50% 20%,#7a3350,#1d0f18 85%);animation:fade .5s}
+#love article{position:relative;padding:32px 20px 40px 34px;border-radius:6px;background:linear-gradient(90deg,#0000 22px,#d9607c66 22px 23px,#0000 23px),repeating-linear-gradient(#0000 0 31px,#c98f9a44 31px 32px),#fffaf1;box-shadow:0 20px 50px #0008;font:500 clamp(20px,5.8cqw,25px)/32px 'Caveat',cursive;color:#4a2c22;transform-origin:top;animation:open3d 1.2s cubic-bezier(.2,1,.3,1) both}
+#love h2{text-align:center;font:500 clamp(27px,8cqw,36px)/64px 'Dancing Script',cursive}
+#love p{margin-bottom:32px;overflow-wrap:anywhere}
+#love .end{white-space:pre-wrap;text-align:right;font-family:'Dancing Script',cursive}
+#love span{display:inline-block;opacity:0;filter:blur(6px);translate:0 .4em;color:#e0527a;transition:opacity .7s,filter .7s,translate .7s,color 1.8s}
+#love span.on{opacity:1;filter:blur(0);translate:0;color:inherit}
+#love span.dear.on{color:#b4234a;font-weight:700;text-shadow:0 0 10px #ff9db577}
+#love img{position:absolute;width:76px;pointer-events:none;filter:drop-shadow(0 4px 6px #0004);animation:swing 4s ease-in-out infinite}
+#love .f0{top:-32px;left:-18px}
+#love .f1{top:-26px;right:-18px;animation-delay:-2s}
+#love .f2{bottom:-28px;left:-16px}
+.stamp{display:block;width:72px;height:72px;margin:0 auto;border-radius:50%;background:radial-gradient(circle at 35% 30%,#c4405f,#6d142c);color:#ffe3b0;font:normal 36px/72px serif;text-align:center;visibility:hidden}
+.done .stamp{visibility:visible;animation:thump .7s cubic-bezier(.2,1.6,.4,1)}
+#shut{position:absolute;z-index:33;right:14px;bottom:calc(14px + env(safe-area-inset-bottom));width:46px;height:46px;border-radius:50%;background:#fffaf4;color:#4d2e33;box-shadow:0 4px 14px #0006}
+.reading #ambient{z-index:24}
+
+@keyframes enter{from{opacity:0;scale:.4;rotate:-12deg}}
+@keyframes hover{50%{translate:0 -8px;rotate:-1.5deg}}
+@keyframes ring{from{box-shadow:0 0 0 0 #ffb347cc}to{box-shadow:0 0 0 20px #ffb34700}}
+@keyframes open3d{from{opacity:0;transform:perspective(900px) rotateX(-80deg) translateY(30cqh) scale(.6)}}
+@keyframes swing{50%{rotate:12deg}}
+@keyframes thump{from{opacity:0;scale:3;rotate:-30deg}}
+@media (prefers-reduced-motion:reduce){#love span{filter:none;translate:0}}
