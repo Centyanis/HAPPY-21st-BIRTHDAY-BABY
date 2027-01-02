@@ -7,7 +7,6 @@
 
   ["figure", ".card", ".env"].forEach(sel => document.querySelectorAll(sel).forEach((el, i) =>
     el.style.setProperty("--d", `${.3 + i * .18}s`)));
-  flames.forEach((f, i) => { f.style.animationDelay = ""; f.style.setProperty("--d", `${.6 + i * .12}s`); });
 
   $("reveal").addEventListener("click", () => {
     const io = new IntersectionObserver(list => list.forEach(e => {
