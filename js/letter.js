@@ -79,3 +79,71 @@
     setTimeout(read, 1600);
   };
 }
+
+/* ===== Super upgrade: petals, 3D tilt, cracking seal, chime, reading bar ===== */
+{
+  const btn = $("openLetter"), paper = btn.parentElement, seal = btn.querySelector(".seal"), front = btn.querySelector(".front");
+  make("span", { className: "to", textContent: "For Crista" }, front);
+  make("span", { className: "post", textContent: "♥" }, front);
+
+  const sky = make("div", { id: "sky" });
+  $("s6").prepend(sky);
+  for (let n = 0; n < 34; n++) {
+    const petal = n < 16, size = 4 + Math.random() * 14;
+    make(petal ? "i" : "b", {}, sky).style.cssText = `left:${Math.random() * 100}%;animation-delay:${-Math.random() * 14}s;` +
+      (petal ? `animation-duration:${9 + Math.random() * 8}s` : `top:${Math.random() * 100}%;width:${size}px;height:${size}px`);
+  }
+
+  const tilt = (x, y) => {
+    paper.style.setProperty("--ry", `${x * 14}deg`);
+    paper.style.setProperty("--rx", `${-y * 14}deg`);
+  };
+  $("s6").addEventListener("pointermove", e => {
+    const r = app.getBoundingClientRect();
+    tilt((e.clientX - r.left) / r.width - .5, (e.clientY - r.top) / r.height - .5);
+  });
+  $("s6").addEventListener("pointerleave", () => tilt(0, 0));
+
+  const chime = () => {
+    try {
+      const ac = new (window.AudioContext || window.webkitAudioContext)();
+      [523, 659, 784, 1047].forEach((f, i) => {
+        const o = ac.createOscillator(), v = ac.createGain(), t = ac.currentTime + i * .14;
+        o.frequency.value = f;
+        v.gain.setValueAtTime(.12, t);
+        v.gain.exponentialRampToValueAtTime(.001, t + 1.2);
+        o.connect(v).connect(ac.destination);
+        o.start(t); o.stop(t + 1.2);
+      });
+      setTimeout(() => ac.close(), 2200);
+    } catch (e) { /* no sound is fine */ }
+  };
+
+  const open = btn.onclick;
+  btn.onclick = () => {
+    const r = seal.getBoundingClientRect(), a = app.getBoundingClientRect();
+    [["polygon(0 0,58% 0,42% 45%,56% 100%,0 100%)", -1], ["polygon(58% 0,100% 0,100% 100%,56% 100%,42% 45%)", 1]].forEach(([clip, side]) => {
+      const h = make("i", { className: "half" }, app);
+      h.style.cssText = `left:${r.left - a.left}px;top:${r.top - a.top}px;clip-path:${clip};--x:${side * 70}px;--r:${side * 80}deg`;
+      setTimeout(() => h.remove(), 1000);
+    });
+    chime();
+    tilt(0, 0);
+    open();
+  };
+
+  /* while the letter is open: petals float over it and a bar shows how far she has read */
+  new MutationObserver(() => {
+    const love = $("love");
+    sky.classList.toggle("over", !!love);
+    // petals move over the open letter, then back behind the envelope
+    if (love && sky.parentElement !== app) app.appendChild(sky);
+    if (!love && sky.parentElement === app) $("s6").prepend(sky);
+    if (!love) return $("bar")?.remove();
+    if ($("bar")) return;
+    const bar = make("div", { id: "bar" }, app);
+    love.addEventListener("scroll", () => {
+      bar.style.width = `${love.scrollTop / Math.max(1, love.scrollHeight - love.clientHeight) * 100}%`;
+    });
+  }).observe(app, { childList: true });
+}
