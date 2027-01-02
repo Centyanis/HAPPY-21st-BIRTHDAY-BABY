@@ -8,6 +8,11 @@
 <link rel="stylesheet" href="css/style.css">
 <link rel="stylesheet" href="css/wow.css">
 <link rel="stylesheet" href="css/letter.css">
+<link rel="stylesheet" href="css/bouquet3d.css">
+<link rel="stylesheet" href="css/cake3d.css">
+<link rel="stylesheet" href="css/love-pages.css">
+<link rel="stylesheet" href="css/jar.css">
+<link rel="stylesheet" href="css/gallery.css">
 </head>
 <body>
 <main id="app">
@@ -24,7 +29,7 @@
     <section id="s4">
       <p class="from">FROM <span data-name="sender"></span></p>
       <h1>A Bouquet for <span data-name="recipient"></span></h1>
-      <img class="bouquet" src="assets/images/bouquet.png" alt="Bouquet of pink flowers">
+      <canvas class="bouquet" id="bouquet3d" role="img" aria-label="Diamond art bouquet of flowers"></canvas>
       <button class="hint" data-next="s5">SCROLL TO EXPLORE<b>↓</b></button>
     </section>
 
@@ -71,5 +76,10 @@
 <script src="js/enhance.js"></script>
 <script src="js/wow.js"></script>
 <script src="js/letter.js"></script>
+<script src="js/love-pages.js"></script>
+<script src="js/gallery.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="js/bouquet3d.js"></script>
+<script src="js/cake3d.js"></script>
 </body>
 </html>
