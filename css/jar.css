@@ -1,0 +1,22 @@
+/* Glass wish jar */
+#wishes{background:radial-gradient(circle at 50% 40%,#6b2748,#14070f 75%)}
+#wishes .title{color:#f7d9a8;text-shadow:0 0 18px #ff8fab}
+#wishes :is(.sub,.hint){color:#f3b9c8}
+#wishes #jar{top:23cqh;left:0;translate:none;rotate:none;width:100%;height:38cqh;animation:none;font-family:'Caveat',cursive;transform:perspective(900px) rotateY(var(--ry,0deg));transition:transform .2s}
+#wishes #jar svg{width:100%;height:100%;overflow:visible;filter:drop-shadow(0 0 24px #ffb56b55)}
+#wishes #jar.shake svg{animation:shake .7s}
+#j-lid{transition:transform .5s cubic-bezier(.3,1.6,.5,1)}
+#jar.open #j-lid{transform:translate(52px,-42px) rotate(28deg);transform-origin:150px 50px}
+.fly{animation:twinkle 1.5s ease-in-out infinite alternate}
+#wishes .scroll{position:absolute;z-index:3;left:50%;top:28cqh;width:90px;height:24px;margin-left:-45px;border-radius:12px;background:linear-gradient(#fff8e6,#d9b87c);box-shadow:0 0 30px 8px #ffd27a99;pointer-events:none;opacity:0}
+#wishes .scroll.go{animation:out .9s ease-in forwards}
+.wishcard{position:absolute;top:63cqh;left:7cqw;right:7cqw;height:19cqh;display:flex;overflow-y:auto;padding:14px 18px;border-radius:8px;border:2px solid #c99b50;outline:1px solid #c99b50;outline-offset:-7px;background:#fff8ea;color:#4a2c22;box-shadow:0 14px 34px #000a;text-align:center;font:500 clamp(18px,5.4cqw,24px)/1.2 'Caveat',cursive}
+.wishcard p{margin:auto}
+.wishcard small{display:block;margin-top:4px;font-size:15px;color:#a84f63}
+.wishcard.new{animation:reveal .8s ease-out}
+.stars{position:absolute;bottom:9cqh;left:4cqw;right:4cqw;display:flex;flex-wrap:wrap;justify-content:center}
+.stars button{width:8.3cqw;height:22px;font:18px serif;color:#fff3}
+.stars button.on{color:#ffd27a;text-shadow:0 0 10px #ffb347}
+@keyframes shake{20%,60%{rotate:-7deg}40%,80%{rotate:7deg}}
+@keyframes out{0%{opacity:0;scale:.3}30%{opacity:1}100%{opacity:0;translate:0 38cqh;rotate:360deg;scale:1.8}}
+@keyframes reveal{from{clip-path:inset(0 50%);opacity:0}to{clip-path:inset(-10%)}}
