@@ -1,0 +1,41 @@
+/* "Reasons I love you" and "Open when" */
+#s7,#when{background:radial-gradient(circle at 50% 45%,#6b2748,#14070f 78%)}
+:is(#s7,#when) .title{color:#f7d9a8;text-shadow:0 0 18px #ff8fab}
+:is(#s7,#when) :is(.sub,.hint){color:#f3b9c8}
+.sky{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.sky i{position:absolute;bottom:-30px;font-style:normal;color:#ff9db5;opacity:.45;animation:lift linear infinite}
+
+#s7 .cards{bottom:16cqh;perspective:900px}
+#s7 .card .f{flex-direction:column;border:2px solid #f0cf8e;outline:1px solid #f0cf8e88;outline-offset:-8px;font-size:44px;color:#ffe3b0;text-shadow:0 0 16px #ffb347;box-shadow:0 10px 24px #0008;background:linear-gradient(115deg,#0000 35%,#fff5 50%,#0000 65%) 0 0/300% 100%,linear-gradient(145deg,#c4405f,#6d142c);animation:shine 4s linear infinite}
+#s7 .card .f::after{content:attr(data-n);font:700 18px 'Caveat',cursive;text-shadow:none}
+#s7 .card .b{border:2px solid #c99b50;background:#fff8ea;font:700 clamp(17px,5cqw,22px)/1.15 'Caveat',cursive;box-shadow:0 0 22px #ffb3cf88}
+.count{position:absolute;bottom:10cqh;width:100%;padding:0 20px;text-align:center;font:700 20px 'Caveat',cursive;color:#ffe3ea}
+.big{position:absolute;inset:0;z-index:30;display:grid;place-items:center;width:100%;padding:28px;background:#14070fe0;animation:fade .3s}
+.big div{width:100%;padding:40px 24px;border:3px solid #c99b50;outline:1px solid #c99b50;outline-offset:-10px;border-radius:14px;background:#fff8ea;color:#4a2c22;box-shadow:0 0 50px #ff8fab88;animation:spin3d .8s cubic-bezier(.2,1.3,.4,1)}
+.big small{font:700 20px 'Caveat',cursive;color:#a84f63}
+.big p{margin:16px 0;font:500 clamp(26px,8cqw,36px)/1.3 'Dancing Script',cursive}
+.big b{font-size:30px;color:#c4405f}
+
+#when .mail{gap:16px 14px}
+#when .env{overflow:visible;padding-bottom:10px;border:0;border-radius:10px;background:linear-gradient(28deg,#0000 49.5%,#0002 50%,#0000 53%),linear-gradient(-28deg,#0000 49.5%,#0002 50%,#0000 53%),linear-gradient(#fbd9d3,#e593a6);box-shadow:0 10px 22px #0009}
+#when .env:nth-child(odd){rotate:-2deg}
+#when .env:nth-child(even){rotate:2deg}
+#when .env:active{scale:.95}
+#when .env::before{inset:0 0 42%;z-index:1;background:linear-gradient(#b94d6c,#e79aac);filter:drop-shadow(0 3px 2px #0004);transform-origin:top;transition:transform .6s .15s}
+#when .env::after{display:none}
+#when .env i{position:absolute;z-index:2;top:58%;left:50%;translate:-50% -50%;display:grid;place-items:center;width:42px;height:42px;border-radius:50%;font:normal 21px serif;color:#ffe3b0;background:radial-gradient(circle at 35% 30%,#d9536f,#6d142c);box-shadow:0 3px 6px #0006;transition:scale .4s,opacity .4s}
+#when .env span{z-index:2;font-weight:700;color:#5d162c}
+#when .env.opening::before{transform:perspective(400px) rotateX(180deg)}
+#when .env.opening i{scale:2.4;opacity:0}
+#when .env.read{opacity:1;filter:saturate(.65)}
+.letter-pop{background:#14070fe6}
+.letter-pop .note{border:2px solid #c99b50;outline:1px solid #c99b50;outline-offset:-9px;background:#fff8ea;font:500 clamp(21px,6.2cqw,27px)/1.35 'Caveat',cursive;box-shadow:0 0 50px #ff8fab66;animation:spin3d .8s cubic-bezier(.2,1.2,.4,1)}
+.letter-pop .note>*{animation:ink .8s .5s both}
+.letter-pop .note p{animation-delay:1s}
+.letter-pop .note .sign{animation-delay:1.8s}
+
+@keyframes lift{to{translate:30px -110cqh;rotate:60deg}}
+@keyframes shine{from{background-position:150% 0,0 0}to{background-position:-150% 0,0 0}}
+@keyframes spin3d{from{opacity:0;transform:perspective(900px) rotateY(-100deg) scale(.5)}}
+@keyframes ink{from{opacity:0;filter:blur(6px);translate:0 10px}}
+@media (prefers-reduced-motion:reduce){.sky{display:none}#s7 .card .f,.big div,.letter-pop .note,.letter-pop .note>*{animation:none}}
